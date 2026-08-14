@@ -1,6 +1,10 @@
 package org.job.scheduler.web.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Schema representation of the error response body produced by
@@ -9,6 +13,10 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * {@code Map} returned by the handler is serialised identically.
  */
 @Schema(description = "Standard error response body")
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ErrorResponse {
 
     @Schema(description = "ISO-8601 timestamp of the error", example = "2024-01-15T10:30:00Z")
@@ -23,10 +31,4 @@ public class ErrorResponse {
     @Schema(description = "Human-readable error detail", example = "Job not found: 42")
     private String message;
 
-    public ErrorResponse() {}
-
-    public String getTimestamp() { return timestamp; }
-    public int getStatus()       { return status; }
-    public String getError()     { return error; }
-    public String getMessage()   { return message; }
 }
