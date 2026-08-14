@@ -32,7 +32,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * CRUD endpoints for jobs plus per-job run history.
+ * CRUD endpoints for jobs
  */
 @RestController
 @RequestMapping("/jobs")
@@ -40,11 +40,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class JobController {
 
     private final JobService jobService;
-    private final RunService runService;
 
-    public JobController(JobService jobService, RunService runService) {
+    public JobController(JobService jobService) {
         this.jobService = jobService;
-        this.runService = runService;
     }
 
     @Operation(summary = "Create a new job", description = "Registers a new scheduled job. The job will begin firing on the provided cron schedule immediately after creation.")
@@ -117,23 +115,6 @@ public class JobController {
             @PathVariable Long id) {
         jobService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    @Operation(summary = "List runs for a job", description = "Returns the full execution history for the specified job, ordered from newest to oldest.")
-    @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Run history retrieved",
-                content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                        array = @ArraySchema(schema = @Schema(implementation = RunResponse.class)))),
-        @ApiResponse(responseCode = "404", description = "No job exists with the given ID",
-                content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class)))
-    })
-    @GetMapping("/{id}/runs")
-    public List<RunResponse> runs(
-            @Parameter(description = "Numeric ID of the job whose run history to retrieve", example = "1", required = true)
-            @PathVariable Long id) {
-        return runService.runsForJob(id).stream()
-                .map(RunResponse::new)
-                .collect(Collectors.toList());
     }
 
     private JobSpec toSpec(JobRequest request) {

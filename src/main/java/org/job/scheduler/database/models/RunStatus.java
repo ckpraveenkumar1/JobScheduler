@@ -1,4 +1,4 @@
-package org.job.scheduler.database.entities;
+package org.job.scheduler.database.models;
 
 /**
  * Lifecycle status of a single job execution.

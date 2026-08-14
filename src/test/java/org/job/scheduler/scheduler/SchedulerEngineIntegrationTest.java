@@ -6,7 +6,7 @@ import static org.awaitility.Awaitility.await;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
-import org.job.scheduler.database.entities.RunStatus;
+import org.job.scheduler.database.models.RunStatus;
 import org.job.scheduler.database.repo.JobRepository;
 import org.job.scheduler.database.repo.JobRunRepository;
 import org.job.scheduler.database.entities.Job;

@@ -4,7 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 import lombok.Getter;
 import org.job.scheduler.database.entities.JobRun;
-import org.job.scheduler.database.entities.RunStatus;
+import org.job.scheduler.database.models.RunStatus;
 
 /**
  * Outgoing representation of a single job run.

@@ -3,7 +3,7 @@ package org.job.scheduler.scheduler;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Instant;
-import org.job.scheduler.database.entities.RunStatus;
+import org.job.scheduler.database.models.RunStatus;
 import org.job.scheduler.database.repo.JobRepository;
 import org.job.scheduler.database.repo.JobRunRepository;
 import org.job.scheduler.database.entities.Job;

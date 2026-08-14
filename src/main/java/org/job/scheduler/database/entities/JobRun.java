@@ -14,6 +14,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.job.scheduler.database.models.RunStatus;
 
 /**
  * A single execution of a {@link Job}. Records status, timing and (on failure)

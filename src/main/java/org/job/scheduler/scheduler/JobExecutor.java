@@ -3,7 +3,7 @@ package org.job.scheduler.scheduler;
 import java.time.Duration;
 import java.time.Instant;
 import org.job.scheduler.database.entities.Job;
-import org.job.scheduler.database.entities.RunStatus;
+import org.job.scheduler.database.models.RunStatus;
 import org.job.scheduler.database.repo.JobRunRepository;
 import org.job.scheduler.database.entities.JobRun;
 import org.slf4j.Logger;

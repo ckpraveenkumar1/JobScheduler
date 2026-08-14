@@ -12,7 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
-import org.job.scheduler.database.entities.RunStatus;
+import org.job.scheduler.database.models.RunStatus;
 import org.job.scheduler.database.repo.JobRunRepository;
 import org.job.scheduler.web.dto.JobRequest;
 import org.job.scheduler.database.entities.JobRun;
