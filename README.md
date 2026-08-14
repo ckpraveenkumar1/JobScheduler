@@ -28,14 +28,6 @@ Configuration lives in `src/main/resources/application.yml`
 (`DB_USER` / `DB_PASSWORD` env vars override credentials). Schema is created
 automatically via Hibernate `ddl-auto: update`.
 
-### Note on the build environment
-
-Maven traffic here is TLS-inspected by a Netskope proxy whose CA is not in the
-JVM truststore. `.mvn/jvm.config` points Maven at a truststore that includes the
-proxy CA (`/tmp/maven-truststore.jks`). If that file is missing, recreate it by
-importing the `caadmin.netskope.com` / `ca.phonepe.eu.goskope.com` certs from the
-macOS System keychain into a copy of the JDK `cacerts`.
-
 ## API
 
 | Method | Path              | Purpose                                        |
