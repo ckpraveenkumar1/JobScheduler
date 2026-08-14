@@ -21,7 +21,7 @@ CREATE DATABASE scheduler;
 Then:
 
 ```bash
-DB_USER=root DB_PASSWORD=secret mvn spring-boot:run
+DB_USER=root DB_PASSWORD=root mvn spring-boot:run
 ```
 
 Configuration lives in `src/main/resources/application.yml`
