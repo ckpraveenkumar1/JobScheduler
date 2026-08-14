@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import org.job.scheduler.database.repo.JobRepository;
 import org.job.scheduler.exception.JobNotFoundException;
-import org.job.scheduler.database.service.JobService;
 import org.job.scheduler.database.models.JobSpec;
 import org.job.scheduler.scheduler.NextRunCalculator;
 import org.job.scheduler.database.entities.Job;

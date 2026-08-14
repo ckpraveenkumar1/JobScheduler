@@ -1,4 +1,4 @@
-package org.job.scheduler.database.service;
+package org.job.scheduler.service;
 
 import java.time.Instant;
 import java.util.List;
