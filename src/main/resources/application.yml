@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/scheduler
+    driver-class-name: org.mariadb.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+
+server:
+  port: 8080
+
+# Scheduler tuning.
+#  poll-interval-millis: how often the poller checks for due jobs (bounds firing precision)
+#  pool-size: number of worker threads that run due jobs concurrently
+scheduler:
+  poll-interval-millis: 1000
+  pool-size: 4
